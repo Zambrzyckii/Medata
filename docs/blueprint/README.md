@@ -4,7 +4,7 @@ A bank's data and compliance platform with a small core ledger, built as microse
 
 ## How to read these files
 
-These files are generated from the blueprint page by tools/blueprint/export.js. They hold everything the page holds, one file per tab and one file per deep dive.
+These files are the design of the platform and its source of truth. They were first written from the blueprint page on 23 December 2026. Since then the page is only a snapshot, and a change to the design is a change to these files.
 
 - **Your call** marks a decision the owner of the project made. It is binding.
 - **My proposal** marks a choice the designer made that the owner has not judged yet. Build to it, and report it when it gets in the way.
@@ -13,6 +13,13 @@ These files are generated from the blueprint page by tools/blueprint/export.js. 
 - If something is in neither a diagram table nor a sheet, it is not part of the design.
 
 Every deep dive starts with its diagram as two tables. The first lists the boxes, the second lists the lines between them and what travels on each.
+
+## How to change these files
+
+- A correction that makes a sheet match what was decided goes in the same change as the code it concerns.
+- Anything marked Your call changes only after the owner decides. Ask first, then edit the sheet and the entry in decisions.md together.
+- A gap that gets closed moves out of Not in this design yet into the sheet, marked My proposal until the owner judges it.
+- One fact lives in one file. When two files disagree, report it instead of picking one.
 
 ## Files
 

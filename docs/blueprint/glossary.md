@@ -1,6 +1,6 @@
 # Glossary
 
-The banking words this page uses, with their Polish names and what they mean in plain language. The last column says where in this system you meet each one.
+The banking words this design uses, with their Polish names and what they mean in plain language. The last column says where in this system you meet each one.
 
 | Term | In Polish | Plain meaning | Here |
 | --- | --- | --- | --- |
