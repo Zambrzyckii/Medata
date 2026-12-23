@@ -468,6 +468,12 @@ _Your call_
 
 Every document in the repository is written in English. The Polish copies of the lab documents stay reachable through the lab tags.
 
+#### The files in the repository are the source of truth
+
+_Your call_
+
+The design lives in docs/blueprint as Markdown, one file per tab and one per deep dive. A change to the design is a change to these files, and the blueprint page is a snapshot of 23 December 2026.
+
 #### How the plain NGINX door is run
 
 _Your call_
