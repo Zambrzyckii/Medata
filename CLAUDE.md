@@ -1,32 +1,44 @@
 # Medata
 
-Medical Laboratory Information System (LIS) — a portfolio project growing out of the 7 labs of the "Internet Services Architectures" course (instruction PDFs live in the parent directory `/home/bob/Mikro`).
+A bank's data and compliance platform with a small core ledger, built as microservices on
+Kubernetes. It exists to practise architecture: how services talk, fail and scale. The banking
+domain is only the material.
 
-## Start here (read before any work)
+The repository started as a medical laboratory system built over seven course labs. That
+history stays reachable through the tags `lab-1` to `lab-7`.
 
-- Current state & next step: `docs/en/STATE.md` (PL: `docs/pl/STATE.md`)
-- Product vision & lab requirements: `docs/en/VISION.md`
-- Working conventions (git, docs, quality, definition of done): `docs/en/CONVENTIONS.md`
-- Decision log: `docs/en/DECISIONS.md`
-- Architecture & diagrams: `docs/en/ARCHITECTURE.md` (update diagrams with every architecture change); ADRs in `docs/{pl,en}/adr/`
-- Public front door: `README.md` / `README.pl.md` — keep Quick start and Requirements always current.
-- Per-lab presentation cheat sheets: `docs/{pl,en}/labs/lab-N.md` — a ≤30-line summary of what was built and the likely exam questions; create one at every lab boundary.
+## Start here
 
-## Non-negotiable rules
+- The design and its source of truth: `docs/blueprint/README.md`. Read it before any work.
+- The sheet of the part you are building: `docs/blueprint/deep-dives/<part>.md`.
+- What is decided and by whom: `docs/blueprint/decisions.md`.
+- What to build next: `docs/blueprint/build-order.md`.
 
-- Git is driven by the agent under the user's global rules (`~/.claude/rules/git.md`, since 2026-10-12): commit after each finished and verified logical step as `Zambrzyckii`, one imperative English sentence of 3 to 8 words, stage tags `lab-N`, no AI markers anywhere.
-- The user writes ALL source code by hand: never create or edit code or config files directly. Show code in chat, one file per batch. Explain EVERY batch construct-by-construct at absolute-beginner level, always with C#/.NET equivalents (ideally a short side-by-side C# snippet) — the user is a professional .NET dev but a complete Java beginner, and must present the labs and understand everything. Documentation files (`docs/`, README, CLAUDE.md) are the exception: the agent edits those directly.
-- When a lab is complete, walk the lab-boundary checklist (CONVENTIONS §8), then commit, tag `lab-N`, push and report **"LAB N COMPLETE"**. History must show stages, never a finished product at once.
-- Documentation is as important as code: update `docs/` (PL **and** EN, 1:1 structure) and the relevant module docs in the same session as any change. Keep `STATE.md`, `DECISIONS.md`, `CHANGELOG.md` and every `CLAUDE.md` current — this is the agent's duty.
-- Conventions activate in phases (CONVENTIONS §5–7): Spotless + Maven Wrapper from lab 1; Mermaid diagrams, ADRs, CI from lab 2; OpenAPI from lab 3; module docs template from lab 4; ESLint/Prettier from lab 5; `.env.example` and full one-command run from lab 6; CONTRIBUTING when going public. A session working on lab N must activate that lab's conventions.
-- Code, names, comments, commits: English only. Conversation with the user: Polish.
-- The user does not know the medical domain — explain every medical/health-tech concept in plain language before using it.
-- CORE phase (labs): no features beyond the lab instructions. The feature backlog is closed — do not propose new features unprompted.
+## Rules
 
-## Structure (polyglot monorepo)
+- Agents write the code. The owner decides and reviews every step.
+- Build only what a sheet describes. If something is in neither a diagram table nor a sheet,
+  it is not part of the design. Ask instead of inferring.
+- Anything marked Your call changes only after the owner decides. Anything marked My proposal
+  is built as written and reported when it gets in the way.
+- One phase of the build order at a time. A phase is done when its Done when line holds.
+- Git follows the owner's global rules: a feature branch, one commit per finished and verified
+  step, one imperative English sentence of 3 to 8 words, no AI markers.
+- Everything is written in English: code, names, comments, commits and documentation.
+  Conversation with the owner is in Polish.
+- No package is installed and no test is written unless the owner asks for it.
+- No token, password or key goes into git, an image layer, a bundle or a ConfigMap.
 
-- `docs/{pl,en}/` — project-wide documentation
-- `services/<name>/` — one directory per standalone service (currently `category`, `lab-test`, `gateway`, `discovery`, `config`). **Service-directory contract:** each service ships its own build & run (Java: `mvnw`), its own `docs/{pl,en}/`, its own `CLAUDE.md`, and its own multi-stage Dockerfile (since lab 6). No shared parent build — future services may use other languages/stacks.
-- `web/catalog` — the Angular frontend (lab 5; same per-directory contract: own build, docs, CLAUDE.md, Dockerfile → NGINX)
-- Root `compose.yaml` — the one-command run (`docker compose up --build`): 9 containers (web, gateway, discovery, config, category, lab-test ×2, PostgreSQL ×2 on named volumes), published ports 4200/8080/8761/8888; credentials overridable via `.env` (`.env.example`). `deploy/` stays reserved for future orchestration beyond compose.
-- CI: one workflow — a 5-service matrix plus a frontend job, triggered by `services/**` and `web/**` paths
+## What is in the repository now
+
+The code is still the lab system. It is the source for phase 0 and leaves after it.
+
+- `services/category` and `services/lab-test` are merged into `services/products` in phase 0.
+- `services/gateway`, `services/discovery` and `services/config` are retired. Nothing replaces
+  them in code. NGINX and APISIX are the doors, and Kubernetes does discovery and configuration.
+- `web/catalog` is the Angular app that becomes the products screen.
+- `compose.yaml` is cut down for phase 0 and removed in phase 1, when kind takes over.
+- `docs/en/adr` holds the decision records. ADR-001 to ADR-003 describe the lab system, and
+  ADR-004 records the change of direction.
+- The other lab documents and the Polish copies were removed. They stay under the tag `lab-7`.
+- The `CLAUDE.md` files inside the service folders still describe the lab system. Where they disagree with `docs/blueprint`, the blueprint wins.
