@@ -41,5 +41,4 @@ The code is still the lab system. It is the source for phase 0 and leaves after 
 - `docs/en/adr` holds the decision records. ADR-001 to ADR-003 describe the lab system, and
   ADR-004 records the change of direction.
 - The other lab documents and the Polish copies were removed. They stay under the tag `lab-7`.
-- `README.md` and the `CLAUDE.md` files inside the service folders still describe the lab
-  system. Where they disagree with `docs/blueprint`, the blueprint wins.
+- The `CLAUDE.md` files inside the service folders still describe the lab system. Where they disagree with `docs/blueprint`, the blueprint wins.
