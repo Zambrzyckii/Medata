@@ -38,5 +38,8 @@ The code is still the lab system. It is the source for phase 0 and leaves after 
   them in code. NGINX and APISIX are the doors, and Kubernetes does discovery and configuration.
 - `web/catalog` is the Angular app that becomes the products screen.
 - `compose.yaml` is cut down for phase 0 and removed in phase 1, when kind takes over.
-- `docs/en` and `docs/pl` describe the lab system. They are history until they are rewritten.
-  Where they disagree with `docs/blueprint`, the blueprint wins.
+- `docs/en/adr` holds the decision records. ADR-001 to ADR-003 describe the lab system, and
+  ADR-004 records the change of direction.
+- The other lab documents and the Polish copies were removed. They stay under the tag `lab-7`.
+- `README.md` and the `CLAUDE.md` files inside the service folders still describe the lab
+  system. Where they disagree with `docs/blueprint`, the blueprint wins.
